@@ -1,0 +1,134 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Water Gun Game</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      padding: 40px;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    }
+    .game-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      width: 320px;
+    }
+    .choices button {
+      font-size: 18px;
+      padding: 12px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .choices button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    .snake { background: #27ae60; color: white; }
+    .water { background: #3498db; color: white; }
+    .gun { background: #e74c3c; color: white; }
+    .result {
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+      min-height: 40px;
+      transition: all 0.4s ease;
+    }
+    .score {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+    .winner {
+      color: #2ecc71;
+      animation: pop 0.6s ease;
+    }
+    .loser {
+      color: #e74c3c;
+      animation: pop 0.6s ease;
+    }
+    .draw {
+      color: #f1c40f;
+      animation: pop 0.6s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🐍💧🔫 Snake Water Gun</h1>
+  <div class="game-card">
+    <p>Make your choice:</p>
+    <div class="choices">
+      <button class="snake" onclick="playGame('snake')">Snake 🐍</button>
+      <button class="water" onclick="playGame('water')">Water 💧</button>
+      <button class="gun" onclick="playGame('gun')">Gun 🔫</button>
+    </div>
+    <div class="result" id="result"></div>
+    <div class="score" id="score">You: 0 | Computer: 0</div>
+  </div>
+
+  <script>
+    let userScore = 0;
+    let computerScore = 0;
+
+    function playGame(userChoice) {
+      const choices = ["snake", "water", "gun"];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+      let result = "";
+      let resultClass = "";
+
+      if (userChoice === computerChoice) {
+        result = `🤝 It's a Draw! Both chose ${capitalize(userChoice)}.`;
+        resultClass = "draw";
+      } 
+      else if (
+        (userChoice === "snake" && computerChoice === "water") ||
+        (userChoice === "water" && computerChoice === "gun") ||
+        (userChoice === "gun" && computerChoice === "snake")
+      ) {
+        result = `🎉 You Win! ${capitalize(userChoice)} beats ${capitalize(computerChoice)}.`;
+        userScore++;
+        resultClass = "winner";
+      } else {
+        result = `😢 You Lose! ${capitalize(computerChoice)} beats ${capitalize(userChoice)}.`;
+        computerScore++;
+        resultClass = "loser";
+      }
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.className = "result " + resultClass;
+      resultDiv.innerText = result;
+      document.getElementById("score").innerText = `You: ${userScore} | Computer: ${computerScore}`;
+    }
+
+    function capitalize(word) {
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+  </script>
+</body>
+</html>
